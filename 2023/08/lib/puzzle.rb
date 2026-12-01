@@ -45,9 +45,7 @@ class Puzzle
       hops
     end
 
-    total_hops.inject do |sum, number|
-      sum * number / sum.gcd(number)
-    end
+    total_hops.inject(:lcm)
   end
 
   private

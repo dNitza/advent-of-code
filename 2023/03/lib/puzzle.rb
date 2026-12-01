@@ -2,34 +2,34 @@ class Puzzle
 
   def part1(input)
     symbol_positions = {}
-    input.each_with_index{ |l ,idx|
+    input.each_with_index { |l, idx|
       symbol_positions[idx] = []
       l.enum_for(:scan, /[^a-zA-Z\d[.]:]/).each {
         symbol_positions[idx] << Regexp.last_match.begin(0)
       }
     }
-    number_positions = input.flat_map.each_with_index{|l ,idx|  l.enum_for(:scan, /\d+/).map { [idx, [Regexp.last_match.offset(0), Regexp.last_match.to_s.to_i]] } }
+    number_positions = input
+                         .flat_map
+                         .each_with_index { |l, idx| l.enum_for(:scan, /\d+/).map { [idx, [Regexp.last_match.offset(0), Regexp.last_match.to_s.to_i]] } }
 
-    res = number_positions.map do |pos|
+    number_positions.map do |pos|
       line = pos[0]
-      range = pos[1][0]
-      num = pos[1][1]
+      match_range = pos[1][0]
+      match = pos[1][1]
 
-      same_line = symbol_positions[line].any? { |pos| adjacent(range, pos) }
-      above = line < (input.count - 1) && symbol_positions[line + 1].any? { |pos| adjacent(range, pos) }
-      below = line > 0 && symbol_positions[line - 1].any? { |pos| adjacent(range, pos) }
+      same_line = symbol_positions[line].any? { |pos| adjacent(match_range, pos) }
+      above = line < (input.count - 1) && symbol_positions[line + 1].any? { |pos| adjacent(match_range, pos) }
+      below = line > 0 && symbol_positions[line - 1].any? { |pos| adjacent(match_range, pos) }
 
-      num if same_line || above || below
-    end
-
-    res.compact.inject(:+)
+      match if same_line || above || below
+    end.compact.inject(:+)
   end
 
   def part2(input)
     potential_gear_positions = {}
     number_positions = {}
 
-    input.each_with_index { |l ,idx|
+    input.each_with_index { |l, idx|
       potential_gear_positions[idx] = []
       number_positions[idx] = []
 
@@ -67,7 +67,7 @@ class Puzzle
 
   private
 
-  def adjacent(range, gear)
-    (range[0] - 1...range[1] + 1).include? gear
+  def adjacent(range, item)
+    (range[0] - 1...range[1] + 1).include? item
   end
 end

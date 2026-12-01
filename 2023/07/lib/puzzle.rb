@@ -63,7 +63,7 @@ class Puzzle
 
   def score_hand(cards)
     return 6 if cards == [5]
-    return 5 if cards.any? { |k| k == 4}
+    return 5 if cards == [4,1]
     return 4 if cards == [3,2]
     return 3 if cards == [3,1,1]
     return 2 if cards == [2,2,1]
